@@ -11,8 +11,8 @@ pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {-11, -12, -13},     // Left Chassis Ports (negative port will reverse it!)
-    {20, 19, 18},  // Right Chassis Ports (negative port will reverse it!)
+    {18, -9, -20},     // Left Chassis Ports (negative port will reverse it!)
+    {14, -11, 15},  // Right Chassis Ports (negative port will reverse it!)
 
     15,      // IMU Port
     3.17,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
@@ -24,7 +24,7 @@ ez::Drive chassis(
 // - `2.75` is the wheel diameter
 // - `4.0` is the distance from the center of the wheel to the center of the robot
 ez::tracking_wheel horiz_tracker(17, 2.75, -3.02);  // This tracking wheel is perpendicular to the drive wheels
-ez::tracking_wheel vert_tracker(16, 2.75,-0.02);   // This tracking wheel is parallel to the drive wheels
+ez::tracking_wheel vert_tracker(9, 2.75,-0.02);   // This tracking wheel is parallel to the drive wheels
 //-0.01 -3.2
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -177,8 +177,8 @@ void autonomous()
   You can do cool curved motions, but you have to give your robot the best chance
   to be consistent
   */
-
-  ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
+  RightSideRush();
+  //ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
 /**
@@ -288,7 +288,11 @@ void ez_template_extras() {
 
 bool colorSort = true;
 bool descoreState = false;
+bool middleState = false;
+bool matchloaderState = false;
 bool downPressed = false;
+bool middlePressed = false;
+bool upPressed = false;
 
 void opcontrol() {
   // This is preference to what you like to drive on
@@ -303,21 +307,45 @@ void opcontrol() {
             //                1);  // Don't override the top Page line
 
     ez_template_extras();
+    // printf("Distance: %d mm\n", DistanceSensor.get());
+    // if (DistanceSensor.get() > 500) {
+    //   MatchLoad.set_value(true);
+    // }                                                               
 
-    chassis.opcontrol_tank();  // Tank control
-    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+    // chassis.opcontrol_tank();  // Tank control
+    chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
- if (master.get_digital(DIGITAL_DOWN)) {
-            if (!downPressed) {
+    if (master.get_digital(DIGITAL_X)) {
+            if (!upPressed) {
                 descoreState = !descoreState;
                 Descore.set_value(descoreState);
+                upPressed = true;
+            }
+        } else {
+            upPressed = false;
+        }
+      
+      if (master.get_digital(DIGITAL_B)) {
+            if (!downPressed) {
+                matchloaderState = !matchloaderState;
+                MatchLoad.set_value(matchloaderState);
                 downPressed = true;
             }
         } else {
             downPressed = false;
+        }
+
+        if (master.get_digital(DIGITAL_A)) {
+            if (!middlePressed) {
+                middleState = !middleState;
+                CenterGoal.set_value(middleState);
+                middlePressed = true;
+            }
+        } else {
+            middlePressed = false;
         }
 
         // ---------------------------------------
@@ -338,7 +366,7 @@ void opcontrol() {
 
         // L1 + R1 = Match Load + Intake1 forward / Intake2 reverse suave
         else if (master.get_digital(DIGITAL_L1) && master.get_digital(DIGITAL_R1)) {
-            MatchLoad.set_value(true);
+            // MatchLoad.set_value(true);
 
             Intake1.move(127);
             Intake2.move(-35);
@@ -347,7 +375,8 @@ void opcontrol() {
         // Solo L1 = Intake1 forward / Intake2 reverse suave
         else if (master.get_digital(DIGITAL_L1)) {
             Intake1.move(127);
-            Intake2.move(-35);
+            Intake2.move(127);
+            CenterGoal.set_value(true);
         }
 
         // Solo L2 = ambos intake reverse
@@ -357,16 +386,16 @@ void opcontrol() {
         }
 
         // R1 = Intake1 forward / Intake2 forward
-        else if (master.get_digital(DIGITAL_R1)) {
+        else if (master.get_digital(DIGITAL_R2)) {
             Intake1.move(127);
             Intake2.move(127);
         }
 
         // R2 = Intake1 forward + Intake2 reverse + CenterGoal on
-        else if (master.get_digital(DIGITAL_R2)) {
+        else if (master.get_digital(DIGITAL_R1)) {
             Intake1.move(127);
             Intake2.move(10);
-            CenterGoal.set_value(true);
+            // CenterGoal.set_value(true);
         }
 
         // Nada presionado = detener intakes y actuadores
@@ -374,7 +403,7 @@ void opcontrol() {
             Intake1.move(0);
             Intake2.move(0);
             CenterGoal.set_value(false);
-            MatchLoad.set_value(false);
+            // MatchLoad.set_value(false);
         }
 
         // ---------------------------------------

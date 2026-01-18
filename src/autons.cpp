@@ -66,8 +66,60 @@ void default_constants() {
   chassis.pid_angle_behavior_set(ez::shortest);  // Changes the default behavior for turning, this defaults it to the shortest path there
 }
 
+void test() {
+  // chassis.pid_drive_set(20_in, DRIVE_SPEED);
+  // chassis.pid_wait();
+  // chassis.pid_turn_set(90_deg, TURN_SPEED);
+  // chassis.pid_wait_quick();
+  // chassis.pid_wait_quick_chain();
+  while (true) {
+    try {
+      int32_t distance = DistanceSensor.get();
+      if (distance > 1000) {
+        chassis.drive_set(DRIVE_SPEED, DRIVE_SPEED);
+        chassis.pid_wait();
+      } else if (distance < 100) {
+        chassis.drive_brake_set(MOTOR_BRAKE_HOLD);
+        chassis.drive_set(0,0);
+        break; 
+      }
+    } catch (const std::exception& e) {
+      break;
+    }
+  }
+  
+
+}
+
+
 void drive_example() 
 {
+  Intake1.move(127);
+  chassis.drive_brake_set(pros::E_MOTOR_BRAKE_HOLD);
+  chassis.pid_drive_set(24.34, DRIVE_SPEED);
+  chassis.pid_wait_until(24.34);
+
+  chassis.pid_turn_set(-80.3_deg, TURN_SPEED);
+  chassis.pid_wait_until(-80.3_deg);
+
+  chassis.pid_drive_set(30.53, DRIVE_SPEED);
+  chassis.pid_wait_until(30.53);
+
+  chassis.pid_turn_set(-123.5_deg, TURN_SPEED);
+  chassis.pid_wait_until(-123.5_deg);
+
+  chassis.pid_drive_set(13.59, DRIVE_SPEED);
+  chassis.pid_wait_until(13.59);
+  MatchLoad.set_value(true);
+  Intake1.move(127);
+
+  chassis.pid_drive_set(-27.4,DRIVE_SPEED);
+
+  Intake2.move(127);
+  Intake1.move(127);
+  // chassis.pid_turn_set(-180_deg, TURN_SPEED);
+  // chassis.pid_wait_until(-180_deg);
+
   // chassis.pid_turn_set(3600_deg, 40, ez::raw);
   // chassis.pid_wait();
 
