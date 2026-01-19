@@ -14,7 +14,7 @@ ez::Drive chassis(
     {18, -9, -20},     // Left Chassis Ports (negative port will reverse it!)
     {14, -11, 15},  // Right Chassis Ports (negative port will reverse it!)
 
-    15,      // IMU Port
+    13,      // IMU Port
     3.17,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
@@ -177,7 +177,7 @@ void autonomous()
   You can do cool curved motions, but you have to give your robot the best chance
   to be consistent
   */
-  RightSideRush();
+LeftSideMiddle();
   //ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
