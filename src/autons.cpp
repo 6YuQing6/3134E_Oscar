@@ -583,15 +583,18 @@ void LeftSideMiddle()
   Intake2.move(0); 
   chassis.pid_drive_set(16.5_in, DRIVE_SPEED);
   chassis.pid_wait_until(16.5_in);    
-  pros::delay(350);
+  pros::delay(500);
   chassis.pid_drive_set(-30_in, DRIVE_SPEED);
   chassis.pid_wait_until(-30_in);
-  Intake2.move(50);
-
-
-
-
-  
+  Intake2.move(127);
+  pros::delay(1200);
+  MatchLoad.set_value(false);
+  chassis.pid_drive_set(7_in, DRIVE_SPEED);
+  chassis.pid_wait_until(7_in);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait_until(-90_deg);
+  chassis.pid_drive_set(15_in, DRIVE_SPEED);
+  chassis.pid_wait_until(15_in);
 
   
   //MatchLoad.set_value(false);

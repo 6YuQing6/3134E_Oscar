@@ -82,6 +82,9 @@ void initialize() {
       {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
   });
 
+  Intake1.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  Intake2.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
   // Initialize chassis and auton selector
   chassis.initialize();
   ez::as::initialize();
@@ -394,14 +397,14 @@ void opcontrol() {
         // R2 = Intake1 forward + Intake2 reverse + CenterGoal on
         else if (master.get_digital(DIGITAL_R1)) {
             Intake1.move(127);
-            Intake2.move(10);
+            Intake2.move_velocity(0);
             // CenterGoal.set_value(true);
         }
 
         // Nada presionado = detener intakes y actuadores
         else {
-            Intake1.move(0);
-            Intake2.move(0);
+            Intake1.move_velocity(0);
+            Intake2.move_velocity(0);
             CenterGoal.set_value(false);
             // MatchLoad.set_value(false);
         }
