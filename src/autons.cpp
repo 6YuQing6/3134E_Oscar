@@ -564,7 +564,7 @@ void LeftSideMiddle()
   chassis.pid_wait_until(13_in);
   chassis.pid_turn_set(-50_deg, TURN_SPEED);
   chassis.pid_wait_until(-50_deg);
-  chassis.pid_drive_set(18_in, 30);
+  chassis.pid_drive_set(17.5_in, 30);
   pros::delay(1200);
   MatchLoad.set_value(true);
   pros::delay(700);
@@ -597,8 +597,8 @@ void LeftSideMiddle()
   chassis.pid_wait_until(11.5_in);
   chassis.pid_turn_set(0_deg, TURN_SPEED);
   chassis.pid_wait_until(0_deg);
-  chassis.pid_drive_set(30_in, 127);
-  chassis.pid_wait_until(30_in);
+  chassis.pid_drive_set(27_in, 127);
+  chassis.pid_wait_until(27_in);
   
   //MatchLoad.set_value(false);
   //chassis.pid_wait_until(8_in, DRIVE_SPEED)
