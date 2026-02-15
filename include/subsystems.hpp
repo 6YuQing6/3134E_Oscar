@@ -6,8 +6,8 @@
 extern Drive chassis;
 
 
-inline pros::Motor Intake1(16); // lower intake
-inline pros::Motor Intake2(-10); // upper intake
+inline pros::Motor Intake1(-16); // lower intake
+inline pros::Motor Intake2(-6); // upper intake
 
 inline pros::Distance DistanceSensor(1);
 

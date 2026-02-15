@@ -180,7 +180,8 @@ void autonomous()
   You can do cool curved motions, but you have to give your robot the best chance
   to be consistent
   */
-LeftSideMiddle();
+// LeftSideMiddle();
+  LeftSideMiddle();
   //ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
@@ -309,7 +310,7 @@ void opcontrol() {
             //                    "\na: " + util::to_string_with_precision(chassis.odom_theta_get()),
             //                1);  // Don't override the top Page line
 
-    ez_template_extras();
+    // ez_template_extras();
     // printf("Distance: %d mm\n", DistanceSensor.get());
     // if (DistanceSensor.get() > 500) {
     //   MatchLoad.set_value(true);
@@ -388,13 +389,13 @@ void opcontrol() {
             Intake2.move(-127);
         }
 
-        // R1 = Intake1 forward / Intake2 forward
+        // R2 = Intake1 forward / Intake2 forward
         else if (master.get_digital(DIGITAL_R2)) {
             Intake1.move(127);
             Intake2.move(127);
         }
 
-        // R2 = Intake1 forward + Intake2 reverse + CenterGoal on
+        // R1 = Intake1 forward + Intake2 reverse + CenterGoal on
         else if (master.get_digital(DIGITAL_R1)) {
             Intake1.move(127);
             Intake2.move_velocity(0);
