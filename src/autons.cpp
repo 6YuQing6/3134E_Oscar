@@ -565,17 +565,17 @@ void LeftSideMiddle()
   chassis.pid_wait_until(13_in);
   chassis.pid_turn_set(-50_deg, TURN_SPEED);
   chassis.pid_wait_until(-50_deg);
-  chassis.pid_drive_set(17.5_in, 30);
-  pros::delay(1200);
+  chassis.pid_drive_set(17.5_in, 50);
+  pros::delay(1000);
   MatchLoad.set_value(true);
   pros::delay(500);
   chassis.pid_turn_set(-135_deg, TURN_SPEED);
   chassis.pid_wait_until(-135_deg);
-  chassis.pid_drive_set(-17_in, DRIVE_SPEED);
-  chassis.pid_wait_until(-17_in);
+  chassis.pid_drive_set(-16.5_in, DRIVE_SPEED);
+  chassis.pid_wait_until(-16.5_in);
   CenterGoal.set_value(true);
   Intake2.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-  Intake2.move(120); 
+  Intake2.move(85); 
   pros::delay(1500); 
   Intake2.move(0);
   CenterGoal.set_value(false);
@@ -602,10 +602,10 @@ void LeftSideMiddle()
   chassis.pid_wait_until(12.5_in);
   Descore.set_value(true);
   Descore.set_value(false);
-  chassis.pid_turn_set(0_deg, TURN_SPEED);
-  chassis.pid_wait_until(0_deg);
-  chassis.pid_drive_set(27_in, 127);
-  chassis.pid_wait_until(27_in);
+  chassis.pid_turn_set(180_deg, TURN_SPEED);
+  chassis.pid_wait_until(180_deg);
+  chassis.pid_drive_set(-27_in, 127);
+  chassis.pid_wait_until(-27_in);
   
   //MatchLoad.set_value(false);
   //chassis.pid_wait_until(8_in, DRIVE_SPEED) hhhb
