@@ -379,7 +379,7 @@ void opcontrol() {
         // Solo L1 = Intake1 forward / Intake2 reverse suave
         else if (master.get_digital(DIGITAL_L1)) {
             Intake1.move(127);
-            Intake2.move(80);
+            Intake2.move(-127);
             CenterGoal.set_value(true);
         }
 
@@ -413,24 +413,24 @@ void opcontrol() {
         // ---------------------------------------
         //  BOTÓN LEFT → rutina de empuje
         // ---------------------------------------
-        if (master.get_digital(DIGITAL_LEFT)) {
+        // if (master.get_digital(DIGITAL_LEFT)) {
 
-            // Impulso hacia adelante
-           chassis.drive_set(127,127);
-            pros::delay(150);
-            chassis.drive_set(0,0);
-            pros::delay(300);
+        //     // Impulso hacia adelante
+        //    chassis.drive_set(127,127);
+        //     pros::delay(150);
+        //     chassis.drive_set(0,0);
+        //     pros::delay(300);
 
-            // Frenado progresivo
-            for (int i = 0; i <= 15; i++) {
-                int power = i * 9;
-                chassis.drive_set(-power,-power);
+        //     // Frenado progresivo
+        //     for (int i = 0; i <= 15; i++) {
+        //         int power = i * 9;
+        //         chassis.drive_set(-power,-power);
 
-                pros::delay(20);
-            }
+        //         pros::delay(20);
+        //     }
 
-            chassis.drive_set(0,0);
-        }
+        //     chassis.drive_set(0,0);
+        // }
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
