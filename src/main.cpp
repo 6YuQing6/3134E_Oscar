@@ -379,7 +379,7 @@ void opcontrol() {
         // Solo L1 = Intake1 forward / Intake2 reverse suave
         else if (master.get_digital(DIGITAL_L1)) {
             Intake1.move(127);
-            Intake2.move(-127);
+            Intake2.move(90);
             CenterGoal.set_value(true);
         }
 
