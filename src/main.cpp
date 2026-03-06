@@ -181,7 +181,7 @@ void autonomous()
   to be consistent
   */
 // LeftSideMiddle();
-  LeftSideMiddle();
+  Skills();
   //ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
