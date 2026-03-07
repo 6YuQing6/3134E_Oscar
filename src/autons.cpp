@@ -252,7 +252,7 @@ void HalfSoloAWP()
 {
   // chassis.pid_drive_set(27_in, DRIVE_SPEED);
   // chassis.pid_wait_until(25_in);
-  chassis.pid_drive_set(30_in, DRIVE_SPEED);
+  chassis.pid_drive_set(31.5_in, DRIVE_SPEED);
   chassis.pid_wait();
   Intake1.move(127);
   Intake2.move(-40); 
@@ -270,6 +270,7 @@ void HalfSoloAWP()
   chassis.drive_set(-30, -30);
   Intake2.move(127);
   Descore.set_value(true);
+  Descore.set_value(false);
   pros::delay(900);///////////////
   MatchLoad.set_value(false);
   chassis.pid_drive_set(7_in, DRIVE_SPEED);
@@ -297,12 +298,11 @@ void HalfSoloAWP()
   chassis.pid_wait_until(135_deg);///130
   chassis.pid_drive_set(-16_in, DRIVE_SPEED);
   Intake1.move(-127);////////////////////////////////
-  chassis.pid_wait_until(-1_in);////////////////////////////////////
-  Intake1.move(0);///////////////////////////////////
+  chassis.pid_wait_until(-1_in);///////////////////////////////////////////////////////////////////////
   CenterGoal.set_value(true);//////////////////////
   chassis.pid_wait_until(-9_in);   //11
   Intake1.move(127);
-  Intake2.move(30);
+  Intake2.move(80);
   pros::delay(700);//600
 }
 
@@ -312,9 +312,9 @@ void SoloAWP()
   Intake1.move(127);//0
   Intake2.move(-40);//0
   CenterGoal.set_value(false);
+  MatchLoad.set_value(true);
   chassis.pid_drive_set(52.5_in, DRIVE_SPEED);//51
   chassis.pid_wait_until(51.5_in);//50//48
-  MatchLoad.set_value(true);
   chassis.pid_turn_set(89_deg, TURN_SPEED);
   chassis.pid_wait_until(91_deg); //89
   Intake1.move(127);
@@ -323,7 +323,7 @@ void SoloAWP()
   chassis.pid_wait_until(4_in);             //////////// 3 
   chassis.pid_speed_max_set(DRIVE_SPEED);
   pros::delay(900);//MEJOR METER UNA ROJA POR SI ACASO 1300
- chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
   chassis.pid_drive_set(-35_in, DRIVE_SPEED);
   pros::delay(900);
   chassis.drive_set(-20, -20);
@@ -333,55 +333,55 @@ void SoloAWP()
 }
 
 //BACKUP
-// void HalfSoloAWP()
-// {
-//   chassis.pid_drive_set(28_in, DRIVE_SPEED);
-//   chassis.pid_wait_until(26_in);
-//   Intake1.move(127);
-//   Intake2.move(-40); 
-//   MatchLoad.set_value(true);
-//   chassis.pid_turn_set(90_deg, TURN_SPEED);
-//   chassis.pid_wait_until(88_deg);
-//   chassis.pid_drive_set(21_in, 50);//90 SPEED DRIVE SPEED
-//   chassis.pid_wait_until(2_in);
-//   chassis.pid_speed_max_set(DRIVE_SPEED);
-//   pros::delay(900);//MEJOR METER UNA ROJA POR SI ACASO 1300
-//   chassis.pid_drive_set(-35_in, DRIVE_SPEED);//30
-//   pros::delay(900);//  1100
-//   chassis.drive_set(-30, -30);
-//   Intake2.move(127);
-//   Descore.set_value(true);
-//   pros::delay(900);///////////////
-//   MatchLoad.set_value(false);
-//   chassis.pid_drive_set(7_in, DRIVE_SPEED);
-//   chassis.pid_wait_until(6_in); //6
-//   Intake2.move(-40);
-//   chassis.pid_turn_set(203_deg, TURN_SPEED);//203
-//   chassis.pid_wait();
-//   chassis.pid_drive_set(38_in, DRIVE_SPEED);//80 SPEED
-//   chassis.pid_wait_until(16_in);//27 NO HE PROBADO
-//   chassis.pid_speed_max_set(20);//70
-//   chassis.pid_wait_until(20_in);//27 NO HE PROBADO
-//   chassis.pid_speed_max_set(DRIVE_SPEED);//70
-//   chassis.pid_wait_until(37_in);//36
-//   chassis.pid_turn_set(179_deg, TURN_SPEED);
-//   chassis.pid_wait_until(179_deg);  //178
-//   chassis.pid_drive_set(35_in, DRIVE_SPEED);//34
-//   chassis.pid_wait_until(23_in);// 30
-//   MatchLoad.set_value(true);
-//   chassis.pid_wait_until(33_in);//32
-//   MatchLoad.set_value(false);
-//   chassis.pid_turn_set(133_deg, TURN_SPEED);//135
-//   chassis.pid_wait_until(135_deg);///130
-//   chassis.pid_drive_set(-16_in, DRIVE_SPEED);
-//   Intake1.move(-127);////////////////////////////////
-//   chassis.pid_wait_until(-1_in);////////////////////////////////////
-//   Intake1.move(0);///////////////////////////////////
-//   CenterGoal.set_value(true);//////////////////////
-//   chassis.pid_wait_until(-9_in);   //11
-//   Intake1.move(127);
-//   Intake2.move(30);
-//   pros::delay(700);//600
+//  void HalfSoloAWP()
+//  {
+// chassis.pid_drive_set(28_in, DRIVE_SPEED);
+// chassis.pid_wait_until(26_in);
+// Intake1.move(127);
+// Intake2.move(-40); 
+// MatchLoad.set_value(true);
+// chassis.pid_turn_set(90_deg, TURN_SPEED);
+// chassis.pid_wait_until(88_deg);
+// chassis.pid_drive_set(21_in, 50);//90 SPEED DRIVE SPEED
+// chassis.pid_wait_until(2_in);
+// chassis.pid_speed_max_set(DRIVE_SPEED);
+// pros::delay(900);//MEJOR METER UNA ROJA POR SI ACASO 1300
+// chassis.pid_drive_set(-35_in, DRIVE_SPEED);//30
+// pros::delay(900);//  1100
+// chassis.drive_set(-30, -30);
+// Intake2.move(127);
+// Descore.set_value(true);
+// pros::delay(900);///////////////
+// MatchLoad.set_value(false);
+// chassis.pid_drive_set(7_in, DRIVE_SPEED);
+// chassis.pid_wait_until(6_in); //6
+// Intake2.move(-40);
+// chassis.pid_turn_set(203_deg, TURN_SPEED);//203
+// chassis.pid_wait();
+// chassis.pid_drive_set(38_in, DRIVE_SPEED);//80 SPEED
+// chassis.pid_wait_until(16_in);//27 NO HE PROBADO
+// chassis.pid_speed_max_set(20);//70
+// chassis.pid_wait_until(20_in);//27 NO HE PROBADO
+// chassis.pid_speed_max_set(DRIVE_SPEED);//70
+// chassis.pid_wait_until(37_in);//36
+// chassis.pid_turn_set(179_deg, TURN_SPEED);
+// chassis.pid_wait_until(179_deg);  //178
+// chassis.pid_drive_set(35_in, DRIVE_SPEED);//34
+// chassis.pid_wait_until(23_in);// 30
+// MatchLoad.set_value(true);
+// chassis.pid_wait_until(33_in);//32
+// MatchLoad.set_value(false);
+// chassis.pid_turn_set(133_deg, TURN_SPEED);//135
+// chassis.pid_wait_until(135_deg);///130
+// chassis.pid_drive_set(-16_in, DRIVE_SPEED);
+// Intake1.move(-127);////////////////////////////////
+// chassis.pid_wait_until(-1_in);////////////////////////////////////
+// Intake1.move(0);///////////////////////////////////
+// CenterGoal.set_value(true);//////////////////////
+// chassis.pid_wait_until(-9_in);   //11
+// Intake1.move(127);
+// Intake2.move(30);
+// pros::delay(700);//600
 // }
 
 // void SoloAWP()
@@ -402,7 +402,7 @@ void SoloAWP()
 //   chassis.pid_speed_max_set(DRIVE_SPEED);
 //   pros::delay(900);//MEJOR METER UNA ROJA POR SI ACASO 1300
 //  chassis.pid_turn_set(90_deg, TURN_SPEED);
-//   chassis.pid_drive_set(-35_in, DRIVE_SPEED);
+//  chassis.pid_drive_set(-35_in, DRIVE_SPEED);
 //   pros::delay(900);
 //   chassis.drive_set(-20, -20);
 //   Intake2.move(127);
@@ -734,236 +734,236 @@ void LeftSideRushPush()
 
 void Skills()
 {
-  //MatchLoad.set_value(true);
+  MatchLoad.set_value(false);
   Intake1.move(127);
   Intake2.move(127);
-  chassis.pid_drive_set(30_in, 127);
+  chassis.pid_drive_set(50_in, 127);
   chassis.pid_wait();
-  pros::delay(2400);
-  //MatchLoad.set_value(false);
-
-
-//   Intake1.move(127);
-//   Intake2.move(-40); 
-//   MatchLoad.set_value(true);
-//   chassis.pid_turn_set(90_deg, TURN_SPEED);
-//   chassis.pid_wait_until(90_deg);
-//   chassis.pid_drive_set(21_in, 50);
-//   chassis.pid_wait_until(2_in);
-//   chassis.pid_speed_max_set(DRIVE_SPEED);
-//   pros::delay(2000);
-
-
-//   chassis.pid_drive_set(-18_in, DRIVE_SPEED);
-//   chassis.pid_wait_until(-18_in); 
-//   Intake1.move(0);
-//   Intake2.move(0); 
-
-//   chassis.pid_turn_set(180_deg, TURN_SPEED);
-//   chassis.pid_wait_until(180_deg); 
-
-//   chassis.pid_drive_set(96_in, DRIVE_SPEED);
-//   chassis.pid_wait();
-//   //chassis.pid_wait_until(97_in);
-
-//    chassis.pid_turn_set(90_deg, TURN_SPEED);
-//   chassis.pid_wait_until(90_deg); 
-
-//   chassis.pid_drive_set(-25_in, DRIVE_SPEED);
-//   pros::delay(500);//700
-//   chassis.drive_set(-20, -20);
-//   Intake1.move(127);
-//   Intake2.move(127);  
-//   pros::delay(1600);
-//   Intake2.move(-40);
-
-
-//   // chassis.pid_drive_set(34_in, DRIVE_SPEED);//30
-//   // chassis.pid_wait_until(20_in);
-//   // chassis.pid_speed_max_set(40);
-//   // chassis.pid_wait_until(25_in);
-//   // chassis.pid_speed_max_set(DRIVE_SPEED);
-//   // pros::delay(1800);
-//   chassis.pid_drive_set(36_in, DRIVE_SPEED,true);//30
-//   chassis.pid_wait_until(15_in);
-//   chassis.pid_speed_max_set(40);
-//   chassis.pid_wait_until(25_in);
-//   chassis.pid_speed_max_set(DRIVE_SPEED);
-//   pros::delay(2000);
-
-
-//   chassis.pid_drive_set(-35_in, DRIVE_SPEED);
-//   pros::delay(1250);
-//   chassis.drive_set(-20, -20);
-//   Intake1.move(127);
-//   Intake2.move(127);  
-//   pros::delay(1600);
-//   Intake1.move(0);
-//   Intake2.move(0);  
-//   MatchLoad.set_value(false);
-//   chassis.pid_drive_set(15_in, DRIVE_SPEED);
-//   chassis.pid_wait();
-//   chassis.pid_turn_set(45_deg, TURN_SPEED);
-//   chassis.pid_wait();
-//   chassis.pid_drive_set(-18_in, DRIVE_SPEED);
-//   chassis.pid_wait();
-//   chassis.pid_turn_set(90_deg, TURN_SPEED);
-//   chassis.pid_wait();
-//   chassis.pid_drive_set(-72_in, DRIVE_SPEED);
-//   chassis.pid_wait();
-//   chassis.pid_turn_set(0_deg, TURN_SPEED);
-//   chassis.pid_wait(); 
-//   chassis.pid_drive_set(13_in, DRIVE_SPEED);//15
-//   chassis.pid_wait();
-
-//   chassis.pid_turn_set(-90_deg, TURN_SPEED);
-//   chassis.pid_wait();  
-//   MatchLoad.set_value(true);
-//   Intake1.move(127);
-//   Intake2.move(-40); 
+  pros::delay(500);
+  chassis.pid_drive_set(-17_in, 127);
+  chassis.pid_wait_until(-17_in);
+  MatchLoad.set_value(true);
   
-//   chassis.pid_drive_set(21_in, 40);//90 SPEED DRIVE SPEED
-//    chassis.pid_wait();
-//   chassis.pid_wait_until(10_in);             //////////// 6
-
-//   chassis.pid_speed_max_set(DRIVE_SPEED);
-//   pros::delay(2000);//MEJOR METER UNA ROJA POR SI ACASO 900
-
-// //////////////////
-
-//   chassis.pid_drive_set(-18_in, DRIVE_SPEED);
-//   chassis.pid_wait_until(-18_in); 
-//  chassis.pid_wait();
-
-//   Intake1.move(0);
-//   Intake2.move(0); 
-
-//   chassis.pid_turn_set(0_deg, TURN_SPEED);
-//   chassis.pid_wait_until(0_deg);  
-//   chassis.pid_drive_set(94_in, DRIVE_SPEED);
-//   chassis.pid_wait();
-//   // chassis.pid_wait_until(96_in);
-//    chassis.pid_turn_set(-90_deg, TURN_SPEED);
-//   chassis.pid_wait_until(-90_deg); 
-
-//   chassis.pid_drive_set(-25_in, DRIVE_SPEED);
-//   pros::delay(700);
-
-//   chassis.drive_set(-20, -20);
-
-//   Intake1.move(127);
-//   Intake2.move(127);  
-//   pros::delay(1600);
-//   Intake2.move(-40);
 
 
-//   // chassis.pid_drive_set(34_in, DRIVE_SPEED);//30
-//   // chassis.pid_wait_until(20_in);
-//   // chassis.pid_speed_max_set(40);
-//   // chassis.pid_wait_until(25_in);
-//   // chassis.pid_speed_max_set(DRIVE_SPEED);
-//   // pros::delay(1600);
-//   chassis.pid_drive_set(36_in, DRIVE_SPEED,true);//30
-//   chassis.pid_wait_until(15_in);
-//   chassis.pid_speed_max_set(40);
-//   chassis.pid_wait_until(25_in);
-//   chassis.pid_speed_max_set(DRIVE_SPEED);
-//   pros::delay(2000);
-
-//   chassis.pid_drive_set(-35_in, DRIVE_SPEED);
-//   pros::delay(1250);
-
-//   chassis.drive_set(-20, -20);
-
-//   Intake1.move(127);
-//   Intake2.move(127);  
-//   pros::delay(1600);
-//   // Intake1.move(0);
-//   // Intake2.move(0);  
-//   MatchLoad.set_value(false);
-//  Intake2.move(-40);  
-
-//   chassis.pid_drive_set(15_in, DRIVE_SPEED);//30
-//   chassis.pid_wait();
-//   chassis.pid_turn_set(135_deg, TURN_SPEED);
-//   chassis.pid_wait();
-//   chassis.pid_drive_set(37_in, DRIVE_SPEED);//30
-//   // chassis.pid_wait_until(37_in);
-//  chassis.pid_wait();
-//   chassis.pid_turn_set(90_deg, TURN_SPEED);
-//   // chassis.pid_wait_until(90_deg);
-//  chassis.pid_wait();
-//    chassis.pid_drive_set(48_in, DRIVE_SPEED);//30
-//   // chassis.pid_wait_until(48_in);
-//  chassis.pid_wait();
-//    chassis.pid_turn_set(180_deg, TURN_SPEED);
-//   // chassis.pid_wait_until(180_deg); 
-//  chassis.pid_wait();
+  Intake1.move(127);
+  Intake2.move(-40); 
+  MatchLoad.set_value(true);
+  chassis.pid_turn_set(92_deg, TURN_SPEED);
+  chassis.pid_wait_until(92_deg);
+  chassis.pid_drive_set(22_in, 50);
+  chassis.pid_wait_until(2_in);
+  chassis.pid_speed_max_set(DRIVE_SPEED);
+  pros::delay(2000);
 
 
-//    chassis.pid_drive_set(51_in, DRIVE_SPEED);//50
-//   // chassis.pid_wait_until(50_in);
-//  chassis.pid_wait();
-//    chassis.pid_turn_set(135_deg, TURN_SPEED);
-//   chassis.pid_wait(); 
+  chassis.pid_drive_set(-18_in, DRIVE_SPEED);
+  chassis.pid_wait_until(-18_in); 
+  Intake1.move(0);
+  Intake2.move(0); 
 
-//   Intake1.move(-127);
-//   pros::delay(50);
+  chassis.pid_turn_set(180_deg, TURN_SPEED);
+  chassis.pid_wait_until(180_deg); 
 
-//   chassis.pid_drive_set(-28_in, DRIVE_SPEED);//-23
-//   CenterGoal.set_value(true);
-//   Intake1.move(0);
+  chassis.pid_drive_set(94_in, DRIVE_SPEED);
+  chassis.pid_wait();
+  chassis.pid_wait_until(100_in);
 
-//   chassis.pid_wait_until(-20_in);//
-//   Intake1.move(127);
-//   Intake2.move(30);
-//   CenterGoal.set_value(true);
-//   pros::delay(1600);//900
-//   Intake2.move(127);
-//   CenterGoal.set_value(false);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait_until(90_deg); 
+
+  chassis.pid_drive_set(-25_in, 80);
+  pros::delay(900);//700
+  chassis.drive_set(-20, -20);
+  Intake1.move(127);
+  Intake2.move(127);  
+  pros::delay(1800);
+  Intake2.move(-40);
+
+
+  chassis.pid_drive_set(34_in, 80);//30
+  chassis.pid_wait_until(20_in);
+  chassis.pid_speed_max_set(40);
+  chassis.pid_wait_until(25_in);
+  chassis.pid_speed_max_set(DRIVE_SPEED);
+  pros::delay(1300);
+  chassis.pid_drive_set(36_in, DRIVE_SPEED,true);//30
+  chassis.pid_wait_until(15_in);
+  chassis.pid_speed_max_set(40);
+  chassis.pid_wait_until(25_in);
+  chassis.pid_speed_max_set(DRIVE_SPEED);
+  pros::delay(1400);
+
+
+  chassis.pid_drive_set(-35_in, DRIVE_SPEED);
+  pros::delay(1250);
+  chassis.drive_set(-20, -20);
+  Intake1.move(127);
+  Intake2.move(127);  
+  pros::delay(1600);
+  Intake1.move(0);
+  Intake2.move(0);  
+  MatchLoad.set_value(false);
+  chassis.pid_drive_set(15_in, DRIVE_SPEED);
+  chassis.pid_wait();
+  chassis.pid_turn_set(45_deg, TURN_SPEED);
+  chassis.pid_wait();
+  chassis.pid_drive_set(-18_in, DRIVE_SPEED);
+  chassis.pid_wait();
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait();
+  chassis.pid_drive_set(-72_in, DRIVE_SPEED);
+  chassis.pid_wait();
+  chassis.pid_turn_set(0_deg, TURN_SPEED);
+  chassis.pid_wait(); 
+  chassis.pid_drive_set(13_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait();
+  pros::delay(700);  
+  MatchLoad.set_value(true); //3rd ,match load arrival
+  Intake1.move(127);
+  Intake2.move(-40); 
+  
+  chassis.pid_drive_set(21_in, 40);
+   chassis.pid_wait();
+  chassis.pid_wait_until(10_in);             
+
+  chassis.pid_speed_max_set(DRIVE_SPEED);
+  pros::delay(2000);
+
+
+  chassis.pid_drive_set(-17_in, DRIVE_SPEED);
+  chassis.pid_wait_until(-17_in); 
+ chassis.pid_wait();
+
+  Intake1.move(0);
+  Intake2.move(0); 
+
+  chassis.pid_turn_set(0_deg, TURN_SPEED);
+  chassis.pid_wait_until(0_deg);  
+  chassis.pid_drive_set(96_in, DRIVE_SPEED);
+  chassis.pid_wait();
+  chassis.pid_wait_until(96_in);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait_until(-90_deg); 
+
+  chassis.pid_drive_set(-24_in, DRIVE_SPEED);
+  pros::delay(700);
+
+  chassis.drive_set(-20, -20);
+
+  Intake1.move(127);
+  Intake2.move(127);  
+  pros::delay(1600);
+  Intake2.move(-40);
+
+
+  chassis.pid_drive_set(34_in, DRIVE_SPEED);//30
+  chassis.pid_wait_until(20_in);
+  chassis.pid_speed_max_set(40);
+  chassis.pid_wait_until(25_in);
+  chassis.pid_speed_max_set(DRIVE_SPEED);
+  pros::delay(1600);
+  chassis.pid_drive_set(36_in, DRIVE_SPEED,true);//30
+  chassis.pid_wait_until(15_in);
+  chassis.pid_speed_max_set(40);
+  chassis.pid_wait_until(25_in);
+  chassis.pid_speed_max_set(DRIVE_SPEED);
+  pros::delay(2000);
+
+  chassis.pid_drive_set(-35_in, DRIVE_SPEED);
+  pros::delay(1250);
+
+  chassis.drive_set(-20, -20);
+
+  Intake1.move(127);
+  Intake2.move(127);  
+  pros::delay(1600);
+  Intake1.move(0);
+  Intake2.move(0);  
+  MatchLoad.set_value(false);
+  Intake2.move(-40);  
+
+  chassis.pid_drive_set(15_in, DRIVE_SPEED);//30
+  chassis.pid_wait();
+  chassis.pid_turn_set(135_deg, TURN_SPEED);
+  chassis.pid_wait();
+  chassis.pid_drive_set(37_in, DRIVE_SPEED);//30
+  chassis.pid_wait_until(37_in);
+  chassis.pid_wait();
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait_until(90_deg);
+  chassis.pid_wait();
+  chassis.pid_drive_set(48_in, DRIVE_SPEED);//30
+  chassis.pid_wait_until(48_in);
+  chassis.pid_wait();
+  chassis.pid_turn_set(180_deg, TURN_SPEED);
+  chassis.pid_wait_until(180_deg); 
+  chassis.pid_wait();
+
+
+  chassis.pid_drive_set(51_in, DRIVE_SPEED);//50
+  chassis.pid_wait_until(50_in);
+  chassis.pid_wait();
+  chassis.pid_turn_set(135_deg, TURN_SPEED);
+  chassis.pid_wait(); 
+
+  Intake1.move(-127);
+  pros::delay(50);
+
+  chassis.pid_drive_set(-28_in, DRIVE_SPEED);//-23
+  CenterGoal.set_value(true);
+  Intake1.move(0);
+
+  chassis.pid_wait_until(-20_in);//
+  Intake1.move(127);
+  Intake2.move(30);
+  CenterGoal.set_value(true);
+  pros::delay(1600);//900
+  Intake2.move(127);
+  CenterGoal.set_value(false);
 
   
-//    chassis.pid_drive_set(30_in, DRIVE_SPEED);//30
-//     chassis.pid_wait();
+  chassis.pid_drive_set(30_in, DRIVE_SPEED);//30
+  chassis.pid_wait();
 
-//   // chassis.pid_wait_until(30_in);
-//   chassis.pid_turn_set(90_deg, TURN_SPEED);
-//    chassis.pid_wait();
-//   // chassis.pid_wait_until(90_deg);
-//   chassis.pid_drive_set(23_in, DRIVE_SPEED);//30
-//    chassis.pid_wait();
-//   // chassis.pid_wait_until(24_in); 
-//  chassis.pid_swing_set(ez::RIGHT_SWING, 0_deg, SWING_SPEED, 0);
-//  chassis.pid_wait();
-//   // Intake1.move(-127);
-//   // Intake2.move(-127);
+  chassis.pid_wait_until(30_in);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+   chassis.pid_wait();
+  chassis.pid_wait_until(90_deg);
+  chassis.pid_drive_set(23_in, DRIVE_SPEED);//30
+  chassis.pid_wait();
+  chassis.pid_wait_until(24_in); 
+  chassis.pid_swing_set(ez::RIGHT_SWING, 0_deg, SWING_SPEED, 0);
+  chassis.pid_wait();
+  Intake1.move(-127);
+  Intake2.move(-127);
 
-// //   chassis.pid_drive_set(10_in, DRIVE_SPEED);//30
-// //   chassis.pid_wait_until(7_in); 
-// //   MatchLoad.set_value(true);
+  chassis.pid_drive_set(10_in, DRIVE_SPEED);//30
+  chassis.pid_wait_until(7_in); 
+  MatchLoad.set_value(true);
   
-// //  chassis.drive_set(80, 80);
+  chassis.drive_set(80, 80);
 
-// //  pros::delay(500);
-// // MatchLoad.set_value(false);
-// // pros::delay(600);
-// //   chassis.drive_set(0, 0);
+  pros::delay(500);
+  MatchLoad.set_value(false);
+  pros::delay(600);
+  chassis.drive_set(0, 0);
 
-//   chassis.pid_drive_set(40_in, 40);//30
-//   chassis.pid_wait_until(7_in); 
-//   MatchLoad.set_value(true);
-//   chassis.pid_speed_max_set(DRIVE_SPEED);
-//   chassis.pid_wait_until(13_in);
-//   // MatchLoad.set_value(false); 
-//   chassis.pid_wait_until(40_in); 
-//   MatchLoad.set_value(false);
-// //  pros::delay(500);
-// // MatchLoad.set_value(false);
-// // pros::delay(600);
-// //   chassis.drive_set(0, 0);
-
-
-//   //////////////////////////
+  chassis.pid_drive_set(40_in, 40);//30
+  chassis.pid_wait_until(7_in); 
+  MatchLoad.set_value(true);
+  chassis.pid_speed_max_set(DRIVE_SPEED);
+  chassis.pid_wait_until(13_in);
+  MatchLoad.set_value(false); 
+  chassis.pid_wait_until(40_in); 
+  MatchLoad.set_value(false);
+  pros::delay(500);
+  MatchLoad.set_value(false);
+  pros::delay(600);
+  chassis.drive_set(0, 0);
 
 }
 

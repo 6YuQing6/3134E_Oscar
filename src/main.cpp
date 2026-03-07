@@ -181,9 +181,11 @@ void autonomous()
   to be consistent
   */
 // LeftSideMiddle();
-  LeftSideMiddle();
+//Skills();
+SoloAWP();
   //ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
+// fefeeef
 
 /**
  * Simplifies printing tracker values to the brain screen
@@ -379,7 +381,7 @@ void opcontrol() {
         // Solo L1 = Intake1 forward / Intake2 reverse suave
         else if (master.get_digital(DIGITAL_L1)) {
             Intake1.move(127);
-            Intake2.move(-127);
+            Intake2.move(90);
             CenterGoal.set_value(true);
         }
 
